@@ -1,15 +1,13 @@
 import os
 import asyncio
 from langchain_community.document_loaders import AsyncHtmlLoader
-from langchain_community.agent_toolkits import SQLDatabaseToolkit
 from langchain_community.vectorstores import FAISS
 from langchain.text_splitter import RecursiveCharacterTextSplitter
-from dotenv import load_dotenv
-from mains import llm, embeddings
+from mains import embeddings
 
 
 # -----------------------------------------------------------------------------
-# 1. Prepare knowledge base at startup
+# Prepare knowledge base at startup
 # -----------------------------------------------------------------------------
 
 async def build_vectorstore(save_path="./faiss_index"):
@@ -33,9 +31,15 @@ async def build_vectorstore(save_path="./faiss_index"):
 def get_travel_info_vectorstore():
         asyncio.run(build_vectorstore())
 
-get_travel_info_vectorstore()
+# get_travel_info_vectorstore()
 
-# ----------------------------------------------------------------------------
-# 2. Define the Agent tools
-# ----------------------------------------------------------------------------
+def load_vectorstore(load_path="./faiss_index"):
+        """
+         Load existing vector store
+        """
+        if not os.path.exists(load_path):
+            raise FileNotFoundError(f"Vector store not found at {load_path}")
 
+        store = FAISS.load_local(load_path, embeddings, allow_dangerous_deserialization=True)
+
+        return store
