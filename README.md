@@ -3,6 +3,8 @@ Berlin Multi-agent Travel Assistant 🏛️
 A multi-agent system built with LangChain and LangGraph that provides comprehensive travel information and accommodation booking services for Berlin. This project demonstrates advanced AI agent orchestration, RAG (Retrieval-Augmented Generation), and multi-source data integration.
 
 
+![img.png](img.png)
+
 🎯 Project Overview
 
 This system uses a router-based architecture with specialized agents to handle different aspects of Berlin travel planning:
