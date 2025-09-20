@@ -1,0 +1,6 @@
+langchain-community~=0.3.27
+langchain-openai~=0.3.29
+langchain-core~=0.3.74
+langgraph~=0.6.3
+pydantic~=2.11.7
+langchain~=0.3.27
